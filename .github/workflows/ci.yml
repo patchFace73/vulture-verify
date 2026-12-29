@@ -1,0 +1,41 @@
+# Type check, unit/integration tests and builds on every push and PR.
+# Browser (Playwright) suites need a local wrangler dev server and Chromium;
+# run them with `pnpm test:browser` before releases.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['24.24.0', '26.10.0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+      - name: Ensure sqlite3 CLI for backup tests
+        run: |
+          command -v sqlite3 >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y sqlite3)
+          sqlite3 -safe :memory: "SELECT sqlite_version();"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --registry=https://registry.npmjs.org --audit-level=high
+      - run: pnpm check
+      - run: pnpm check:recovery
+      - run: pnpm build
+      - run: pnpm build:node
+      - run: pnpm build:bridge
+      - run: pnpm test
+      - run: pnpm test:frontend
+      - run: pnpm test:node
+      - run: pnpm test:bridge
+      - run: pnpm test:backup
+      - run: pnpm test:scripts

@@ -1,0 +1,45 @@
+{
+  "name": "v-verify",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "scripts": {
+    "dev": "pnpm --dir worker dev",
+    "build": "pnpm --dir frontend build && pnpm --dir worker build",
+    "check": "pnpm --dir worker check && pnpm --dir runtime check && pnpm --dir bridge check && pnpm --dir frontend check && pnpm check:e2e",
+    "check:e2e": "./runtime/node_modules/.bin/tsc --project tsconfig.e2e.json",
+    "test": "pnpm --dir worker test",
+    "test:all": "pnpm test && pnpm test:frontend && pnpm test:node && pnpm test:bridge && pnpm test:backup && pnpm test:scripts",
+    "db:migrate": "pnpm --dir worker db:migrate",
+    "test:browser": "node scripts/browser-suite.mjs",
+    "test:a17": "pnpm --dir frontend build && node scripts/seed-ui.mjs && playwright test e2e/accessibility.spec.ts e2e/keyboard.spec.ts e2e/loading.spec.ts",
+    "build:node": "pnpm --dir frontend build && pnpm --dir runtime build",
+    "test:frontend": "node --test frontend/scripts/vendors.test.mjs frontend/scripts/remote-content-policy.test.mjs",
+    "test:node": "pnpm --dir runtime build && pnpm --dir runtime test",
+    "test:bridge": "pnpm --dir bridge test",
+    "test:backup": "node --test scripts/cloudflare-backup-format.test.mjs scripts/cloudflare-backup-validate.test.mjs",
+    "test:scripts": "node --test scripts/deployment-readiness.test.mjs scripts/prepare-node.test.mjs scripts/ops-helpers.test.mjs",
+    "check:recovery": "pnpm --dir worker exec tsc --project tsconfig.recovery.json",
+    "build:bridge": "pnpm --dir bridge build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.64.0",
+    "qrcode": "1.5.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "domutils": ">=4.1.2",
+      "undici": "^7.30.5",
+      "ws": ">=8.23.4",
+      "zod": ">=4.6.7",
+      "semver": ">=7.8.6",
+      "parse5": ">=8.1.1",
+      "esbuild": ">=0.28.2"
+    }
+  }
+}

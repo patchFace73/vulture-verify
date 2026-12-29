@@ -1,0 +1,14 @@
+.hatch { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface); user-select: none; }
+.hatch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.hatch-hub { position: absolute; display: grid; place-items: center; pointer-events: none; }
+.hub-mark { width: calc(var(--hub) * .74); height: auto; } .hub-clock, .hub-number { font: 900 calc(var(--hub) * .29)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.04em; } .hub-number { font-size: calc(var(--hub) * .56); font-stretch: 118%; }
+.hatch-satellites { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.satellite { position: absolute; top: -13px; left: -13px; pointer-events: auto; cursor: pointer; } .satellite .emblem { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); transition: transform .3s var(--slam); } .satellite:hover { z-index: 2; } .satellite:hover .emblem { transform: scale(1.6); }
+.satellite.unread::after { content: ''; position: absolute; top: -8px; left: 20px; width: 13px; height: 13px; background: var(--accent); border: 2px solid var(--surface); }
+.satellite-label { position: absolute; top: 50%; left: 46px; padding: 6px 12px; background: var(--ink); color: var(--paper); font: 400 12px/1.3 var(--mono); white-space: nowrap; opacity: 0; transform: translate(-10px, -50%); transition: opacity .12s, transform .2s var(--ease); pointer-events: none; } .satellite:hover .satellite-label { opacity: 1; transform: translate(0, -50%); } .satellite-label b { margin-left: 8px; padding: 1px 6px; background: var(--accent); color: #fff; }
+.hatch-caption { position: absolute; top: 26px; left: 22px; margin: 0; font-size: 17px; line-height: 1.1; pointer-events: none; }
+.hatch-controls { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; } .hatch-controls .tool { width: 36px; min-height: 36px; padding: 0; }
+.standby { position: fixed; inset: 0; z-index: 4000; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--surface); outline: none; container-type: size; }
+.standby-clock { position: absolute; right: 3.5cqi; top: 44cqh; color: var(--background); font: 900 min(10.4cqi, 34cqh)/1 var(--display); font-stretch: 112%; font-variant-numeric: tabular-nums; letter-spacing: -.055em; pointer-events: none; transform: translateY(-50%); }
+@container (max-aspect-ratio: 1) { .standby-clock { right: auto; left: 0; width: 100%; top: 76cqh; color: var(--text); font-size: 27cqi; text-align: center; } }
+.standby-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; min-height: 72px; padding: 10px 24px; border-top: var(--rule) solid var(--line); background: var(--surface); font-size: 15px; font-variant-numeric: tabular-nums; } .standby-bar strong { font: 900 19px/1.2 var(--display); } .standby-actions { display: flex; gap: 8px; margin-left: auto; }

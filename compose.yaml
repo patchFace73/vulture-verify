@@ -1,0 +1,44 @@
+services:
+  verify:
+    build: .
+    image: v-verify:local
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 80s
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the browser origin}
+      DOMAINS: ${DOMAINS:-[]}
+      CATCH_ALL: ${CATCH_ALL:-reject}
+      MIN_ADDRESS_LEN: ${MIN_ADDRESS_LEN:-1}
+      MAX_ADDRESS_LEN: ${MAX_ADDRESS_LEN:-30}
+      ADDRESS_CHARSET: ${ADDRESS_CHARSET:-abcdefghijklmnopqrstuvwxyz0123456789}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      MAINTENANCE_MODE: ${MAINTENANCE_MODE:-false}
+      MASTER_KEY_FILE: /run/secrets/master_key
+      INGEST_TOKEN_FILE: /run/secrets/ingest_token
+      OWNER_PASSWORD_FILE: /run/secrets/owner_password
+    secrets:
+      - master_key
+      - ingest_token
+      - owner_password
+    volumes:
+      - data:/data
+      - ./backups:/backup
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+secrets:
+  master_key:
+    file: ./.secrets/master_key
+  ingest_token:
+    file: ./.secrets/ingest_token
+  owner_password:
+    file: ./.secrets/owner_password
+volumes:
+  data:

@@ -1,0 +1,25 @@
+/* Everything travels on one slant: in fast, a long soft landing, staggered by a
+   few frames so groups read as one gesture. Input never waits for any of it. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes throw-in { from { opacity: 0; transform: translateX(-64px) skewX(var(--lean)); } }
+@keyframes cut-in { from { opacity: 0; clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%); transform: translateX(-90px) skewX(calc(var(--lean) * -1)); } 1% { opacity: 1; } 99% { clip-path: polygon(-5% -5%, 135% -5%, 110% 110%, -5% 110%); } to { clip-path: none; } }
+/* Selection cursor: ink in front, red arriving late behind it and never quite still. */
+.glide { position: absolute; inset: 0; pointer-events: none; } .glide i { position: absolute; inset: 0 0 auto; } .glide b { position: absolute; inset: 0; background: var(--text); clip-path: var(--slab); }
+.glide i:first-child b { inset: 0 -3px -4px 3px; background: var(--accent); clip-path: var(--slab-back); animation: breathe 2.6s ease-in-out infinite; transform-origin: 0 50%; }
+[data-motion=paused] .glide i:first-child b { animation: none; }
+.glide i:nth-child(2) b { right: 5px; bottom: 1px; animation: slab-in .4s var(--ease); }
+.glide.settled i { transition: transform .5s var(--ease), height .3s var(--ease); } .glide.settled i:nth-child(2) { transition-duration: .3s; }
+@keyframes breathe { 50% { transform: rotate(.5deg) scaleX(.985); } } @keyframes slab-in { from { clip-path: polygon(0 2px, 0 0, 0 100%, 4px calc(100% - 3px)); } }
+.fade-in > * { animation: throw-in .56s var(--ease) backwards; } .fade-in > :nth-child(2) { animation-delay: .05s; } .fade-in > :nth-child(3) { animation-delay: .1s; } .fade-in > :nth-child(n+4) { animation-delay: .15s; }
+.settings-section > *, .dialog-content > * > * { animation: throw-in .5s var(--ease) backwards; } :is(.settings-section, .dialog-content > *) > :nth-child(2) { animation-delay: .03s; } :is(.settings-section, .dialog-content > *) > :nth-child(3) { animation-delay: .06s; } :is(.settings-section, .dialog-content > *) > :nth-child(n+4) { animation-delay: .09s; }
+.pop-enter-active { animation: cut-in .3s var(--ease); } .pop-leave-active { transition: opacity .08s; } .pop-leave-to { opacity: 0; }
+.slide-enter-active { transition: transform .4s var(--slam), opacity .1s; } .slide-leave-active { transition: transform .2s var(--cut), opacity .2s; } .slide-enter-from { opacity: 0; transform: translateX(-70px) skewX(var(--lean)); } .slide-leave-to { opacity: 0; transform: translateX(60px) skewX(calc(var(--lean) * -1)); }
+/* Rows are thrown in one after another; deleted ones are cut out in red. */
+.list-enter-active { transition: transform .54s calc(var(--i, 0) * 32ms) var(--ease), opacity .1s calc(var(--i, 0) * 32ms); } .list-enter-from { opacity: 0; transform: translateX(-90px) skewX(var(--lean)); } .list-move { transition: transform .5s var(--ease); }
+.list-leave-active { position: absolute; z-index: 2; width: 100%; background: var(--accent); pointer-events: none; transition: transform .4s var(--cut); } .list-leave-to { transform: translateX(-112%) skewX(calc(var(--lean) * -1)); }
+.curtain-enter-active, .curtain-leave-active { transition: clip-path .7s var(--cut); } .curtain-enter-active { clip-path: polygon(0 0, 135% 0, 100% 100%, 0 100%); } .curtain-enter-from { clip-path: polygon(0 0, 0 0, -35% 100%, 0 100%); } .curtain-leave-active { clip-path: polygon(-35% 0, 100% 0, 100% 100%, 0 100%); } .curtain-leave-to { clip-path: polygon(100% 0, 100% 0, 100% 100%, 135% 100%); }
+/* Theme reveal: the browser cross-fade is replaced by the circle in theme.js. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* `none`, not a tiny duration: that would put a one-frame transition on every
+   property of every element and make each layout change land late. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, :is(.app-dialog, .palette)[class*=leave-active] { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; } }

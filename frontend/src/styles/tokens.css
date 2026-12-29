@@ -1,0 +1,49 @@
+/* One system for every page.
+   Colour: ink and paper; four stripe colours (blue, gold, orange, red) as painted
+   marking. Red on its own means live or needs attention. Green only says "copied".
+   Shape: the machine (hatch, grid, tables) stays square and true; what the owner
+   touches is cut on one slant and tilted by one angle.
+   Depth: one hard cut-out behind anything that floats. No blur, no gradients. */
+@font-face { font-family: 'VV Display SC'; src: url('../assets/fonts/vv-display-sc.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #111214; --paper: #faf4e9;
+  --background: #f1e8d6; --surface: var(--paper); --hover: #e4d8c0; --text: var(--ink); --muted: #55524a;
+  --border: #d5c9b1; --control-border: #756f62; --line: var(--ink);
+  --accent: #c9202e; --accent-hover: #a91824; --accent-text: #a91824; --accent-soft: #f5d3c6;
+  --caution: #f2b434; --ok: #1f6b4a; --ok-text: #1f6b4a; --warn-text: #7d4a05;
+  --inverse-muted: #c6c0b2;
+  --s1: #2f66a0; --s2: #f2b434; --s3: #ea5f26; --s4: #c9202e;
+  --s1-back: #1d4470; --s2-back: #d8941a; --s3-back: #c44a16; --s4-back: #98141f;
+  --seam: #e4d9c4; --ring: #ecdfc8; --ring-soft: #f3e9d8; --hatch-shadow: var(--ink);
+  --stripes: linear-gradient(90deg, var(--s1) 0 25%, var(--s2) 0 50%, var(--s3) 0 75%, var(--s4) 0);
+  --slant: -20deg; /* things that sweep past */
+  --cast: 8px 8px 0 var(--accent); --cast-s: 5px 5px 0 var(--accent);
+  --sans: 'Archivo Variable', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --display: 'Archivo Variable', 'VV Display SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+  --rail: 84px; --bar: 60px; --pane-head: 68px; --rule: 2px;
+  /* glide: long soft landing. slam: overshoots and settles. cut: fast through the middle. */
+  --ease: cubic-bezier(.16, 1, .3, 1); --cut: cubic-bezier(.76, 0, .18, 1);
+  --slam: linear(0, .32 8%, .86 20%, 1.09 30%, 1.12 36%, 1.04 50%, .985 64%, 1.004 82%, 1);
+  --hazard: repeating-linear-gradient(-45deg, var(--caution) 0 10px, #111214 10px 20px);
+  --ticks: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111214' stroke-width='2.5'%3E%3Cpath d='m7 10 5-5 5 5M7 14l5 5 5-5'/%3E%3C/svg%3E");
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --background: #111214; --surface: #1a1c1f; --hover: #2b2e33; --text: var(--paper); --muted: #b7b2a6;
+  --border: #373a3f; --control-border: #85827a; --line: #85827a;
+  --accent-text: #ff8f7d; --accent-soft: #45191d;
+  --ok-text: #7fd3ae; --warn-text: #f2b434; --inverse-muted: #55524a;
+  --s1: #3f7dbd; --s1-back: #24507f;
+  --seam: #2a2d32; --ring: #2a2d32; --ring-soft: #212428; --hatch-shadow: #000;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23faf4e9' stroke-width='2.5'%3E%3Cpath d='m7 10 5-5 5 5M7 14l5 5 5-5'/%3E%3C/svg%3E");
+}
+/* Title style (设置 → 外观与动效, src/preferences.js). An attribute, not only on
+   :root, so the settings page can show all three side by side.
+   --tilt turns plate and text, --lean skews content thrown in, --back turns the
+   red cut-out behind a card, --plate / --plate-2 are the plates' outlines. */
+:root, [data-titles=tilt] { --tilt: -3deg; --lean: 10deg; --back: 0deg; --plate: polygon(0 7%, 100% 0, calc(100% - .22em) 95%, .12em 100%); --plate-2: polygon(.1em 0, 99.4% 6%, 100% 100%, 0 93%); --slab: polygon(0 2px, 100% 0, calc(100% - 7px) 100%, 4px calc(100% - 3px)); --slab-back: polygon(0 6px, 100% 0, 100% 100%, 0 calc(100% - 2px)); }
+[data-titles=text] { --tilt: 0deg; --lean: 0deg; --back: -2deg; --plate: polygon(.34em 0, 100% 0, calc(100% - .34em) 100%, 0 100%); --plate-2: var(--plate); }
+[data-titles=upright] { --tilt: 0deg; --lean: 0deg; --back: 0deg; --plate: inset(0); --plate-2: inset(0); --slab: inset(0); --slab-back: inset(0); }

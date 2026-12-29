@@ -1,0 +1,6 @@
+name = "v-verify-url-egress-probe"
+main = "url-egress/probe.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+preview_urls = false
+workers_dev = true

@@ -1,0 +1,15 @@
+.git
+node_modules
+**/node_modules
+**/dist
+**/.wrangler
+artifacts
+.secrets
+backups
+data
+.worktree
+.env*
+**/.dev.vars*
+test.txt
+playwright-report
+test-results

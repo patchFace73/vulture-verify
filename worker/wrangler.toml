@@ -1,0 +1,33 @@
+name = "v-verify"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[vars]
+DOMAINS = ["example.test"]
+CATCH_ALL = "reject"
+APP_ORIGIN = "http://localhost:8787"
+
+# Persist the structured JSON event lines (mail.receive / source.refresh /
+# cleanup) in Workers Logs. Volume at single-user scale is far below the quota.
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "v-verify"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "../db/migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "v-verify-mail"
+
+[triggers]
+crons = ["0 * * * *"]

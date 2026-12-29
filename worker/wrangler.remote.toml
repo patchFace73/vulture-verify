@@ -1,0 +1,50 @@
+name = "v-verify"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+# The app is served on a Workers custom domain (Cloudflare creates the DNS
+# record and certificate). APP_ORIGIN must match it exactly: write requests
+# check Origin, so any other hostname cannot log in.
+routes = [{ pattern = "mails.vulturesfortress.me", custom_domain = true }]
+# The old workers.dev address is off: it could not log in anyway (Origin check)
+# and a second public hostname is only extra surface. Turn it back on here if
+# the custom domain ever has to be detached.
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[vars]
+MAINTENANCE_MODE = "false"
+# Receiving domains. The first one is the default in the “创建邮箱” dialog.
+# vulturesfortress.me, mail., edu., lsermail.me, mail., edu. were requested on
+# 2026-11-06; mails.vulturesfortress.me and mail001./sub001./mails.lsermail.me
+# are kept because the retired temp mail (`tm`) served them, so existing
+# addresses there keep working.
+DOMAINS = ["vulturesfortress.me", "mail.vulturesfortress.me", "edu.vulturesfortress.me", "mails.vulturesfortress.me", "lsermail.me", "mail.lsermail.me", "edu.lsermail.me", "mail001.lsermail.me", "sub001.lsermail.me", "mails.lsermail.me"]
+CATCH_ALL = "create"
+APP_ORIGIN = "https://mails.vulturesfortress.me"
+
+
+# Persist the structured JSON event lines (mail.receive / source.refresh /
+# cleanup) in Workers Logs. Volume at single-user scale is far below the quota.
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "v-verify"
+database_id = "4d3978be-56a2-4a72-ab37-9fc0791d69e2"
+migrations_dir = "../db/migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "v-verify-mail"
+
+[triggers]
+crons = ["0 * * * *"]

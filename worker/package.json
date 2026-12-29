@@ -1,0 +1,29 @@
+{
+  "name": "@v-verify/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist --minify",
+    "deploy:remote": "wrangler deploy --config wrangler.remote.toml --minify",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "wrangler d1 migrations apply v-verify --local"
+  },
+  "dependencies": {
+    "hono": "4.13.28",
+    "htmlparser2": "12.0.0",
+    "ipaddr.js": "2.5.0",
+    "otpauth": "9.6.0",
+    "postal-mime": "4.3.0",
+    "re2js": "2.13.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261006.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4.177.0"
+  }
+}

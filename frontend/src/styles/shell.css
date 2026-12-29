@@ -1,0 +1,72 @@
+/* Brand */
+.brand { display: flex; align-items: center; gap: 10px; font: 900 22px/1 var(--display); font-stretch: 112%; white-space: nowrap; } .brand:hover { text-decoration: none; }
+.brand-mark { flex-shrink: 0; transition: transform .5s var(--slam); } .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
+
+/* Rail: numbered pages; the glide slab marks the current one. */
+.application { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); min-height: 100dvh; }
+/* Entrances are skewed: clip (not hide, sticky must keep working) what swings past the edge. */
+.application-body { overflow-x: clip; } .application-body { min-width: 0; } .application-body > .error { margin: 0; }
+.app-header { position: sticky; top: 0; z-index: 20; display: flex; flex-direction: column; height: 100dvh; overflow: hidden auto; scrollbar-width: none; background: var(--surface); border-right: var(--rule) solid var(--line); }
+.app-header .brand { justify-content: center; flex-shrink: 0; height: var(--pane-head); border-bottom: var(--rule) solid var(--line); }
+.app-header .brand-name { display: none; }
+.app-header nav { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; }
+.app-header nav button { position: relative; flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 50px; max-height: 92px; padding: 4px; border: 0; border-bottom: 1px solid var(--border); background: transparent; font-size: 12px; font-weight: 600; transition: color .2s; }
+.app-header nav button b { font: 850 21px/1 var(--display); font-stretch: 122%; transition: transform .26s var(--slam); }
+.app-header nav button:hover:not(:disabled) { box-shadow: none; } .app-header nav button:hover b { transform: scale(1.28) rotate(var(--tilt)); } .app-header nav button:active { transform: none; }
+.app-header nav button[aria-current=page] { color: var(--background); }
+.header-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 8px; }
+.header-actions > button { width: 100%; min-height: 34px; padding: 3px; font-size: 12px; } .rail-search { display: flex; align-items: center; justify-content: center; gap: 5px; }
+@media (max-width: 899px) {
+  .application { display: block; }
+  .app-header { flex-direction: row; align-items: center; gap: 12px; height: var(--bar); overflow: visible; padding-right: 12px; border: 0; border-bottom: var(--rule) solid var(--line); }
+  .app-header .brand { width: var(--bar); height: 100%; border: 0; border-right: var(--rule) solid var(--line); }
+  .header-page { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; overflow: hidden; font: 900 19px/1.1 var(--display); white-space: nowrap; } .header-page b { font-size: 13px; font-stretch: 122%; color: var(--accent-text); }
+  .header-search { display: grid; place-items: center; width: 44px; padding: 0; }
+}
+.app-menu { display: flex; flex-direction: column; gap: 14px; min-height: 100%; padding: 16px; background: var(--surface); color: var(--text); }
+.app-menu-heading { display: flex; justify-content: space-between; align-items: center; }
+.app-menu nav { display: flex; flex-direction: column; border-top: var(--rule) solid var(--line); }
+.app-menu nav button { display: flex; align-items: center; gap: 16px; min-height: 54px; border: 0; border-bottom: 1px solid var(--border); background: transparent; font: 900 19px/1 var(--display); text-align: left; } .app-menu nav button b { width: 34px; font-stretch: 122%; }
+.app-menu nav button[aria-current=page] { background: var(--text); color: var(--background); box-shadow: inset 8px 0 0 var(--accent); } .app-menu .theme-switch { width: 100%; padding: 6px 0; }
+
+/* Full page name, thrown out beside the rail. */
+.flyout { position: fixed; left: calc(var(--rail) - 6px); z-index: 60; pointer-events: none; translate: 0 -50%; } .flyout > span { padding: 11px 30px 13px 24px; font-size: 21px; } .flyout::before { content: ''; position: absolute; z-index: -1; inset: 5px -8px -6px 8px; background: var(--accent); font-size: 21px; clip-path: var(--plate); }
+.flyout-enter-active { transition: transform .38s var(--slam), opacity .08s; } .flyout-enter-from { opacity: 0; transform: translateX(-36px) skewX(var(--slant)); } .flyout-leave-active { transition: opacity .07s; } .flyout-leave-to { opacity: 0; }
+
+/* Page change. Nothing waits for it. The stripes run through at speed; the name
+   comes in fast, drifts for a moment, and leaves fast. */
+.wipe { position: fixed; inset: 0; z-index: 2500; overflow: hidden; pointer-events: none; }
+.wipe i { position: absolute; top: -10%; bottom: -10%; left: -30%; width: 50%; background: var(--s1); transform: translateX(-120%) skewX(var(--slant)); animation: wipe-band .74s calc(var(--i) * 38ms) var(--cut) both; } .wipe i:nth-child(2) { background: var(--s2); } .wipe i:nth-child(3) { background: var(--s3); } .wipe i:nth-child(4) { background: var(--s4); }
+.wipe p { position: absolute; top: 50%; left: 0; margin: 0; padding-left: 9vw; font-size: clamp(44px, 9vw, 148px); animation: wipe-name .84s .03s linear both; }
+@keyframes wipe-band { from { transform: translateX(-120%) skewX(var(--slant)); } to { transform: translateX(380%) skewX(var(--slant)); } }
+@keyframes wipe-name { 0% { transform: translate(-105%, -50%) rotate(var(--tilt)); animation-timing-function: cubic-bezier(.1, .8, .2, 1); } 34% { transform: translate(-2%, -50%) rotate(var(--tilt)); animation-timing-function: linear; } 64% { transform: translate(3%, -50%) rotate(var(--tilt)); animation-timing-function: cubic-bezier(.7, 0, .9, .3); } 100% { transform: translate(130vw, -50%) rotate(var(--tilt)); } }
+
+/* Login: the hatch takes the left of the screen, the card the right. The card is
+   sized from the window (--card), and everything in it from the card, so the
+   two keep their proportion on any screen. */
+.checking { display: grid; grid-auto-flow: column; place-content: center; align-items: center; gap: 18px; min-height: 100dvh; font: 900 19px/1 var(--display); } .checking-mark { animation: check-in 1s var(--slam) infinite alternate; } @keyframes check-in { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.gate { position: fixed; inset: 0; z-index: 3500; } .gate .hatch { height: 100%; } .gate:not(.opening) { z-index: 0; } .gate.opening { pointer-events: none; } .gate.opening .hatch { background: none; }
+.login-shell { position: relative; z-index: 1; display: grid; --card: clamp(380px, min(33vw, 61dvh), 640px); justify-items: end; align-content: center; min-height: 100dvh; padding: 20px max(62px, calc((39vw - var(--card)) / 2)) 20px 0; overflow-x: clip; pointer-events: none; }
+.login-panel { display: flex; flex-direction: column; width: var(--card); min-height: min(calc(100dvh - 96px), calc(var(--card) * 1.38)); padding: calc(var(--card) * .065) calc(var(--card) * .095); font-size: max(14px, calc(var(--card) * .0265)); pointer-events: auto; transform: rotate(var(--tilt)); }
+.login-panel.cut::before { inset: 26px -30px -28px 22px; } .login-panel .brand { gap: .4em; margin-bottom: calc(var(--card) * .045); font-size: calc(var(--card) * .06); } .login-panel .brand-mark { width: 2.1em; height: auto; }
+.login-panel h1 { margin: auto 0 calc(var(--card) * .05) calc(var(--card) * -.14); font-size: calc(var(--card) * .13); } .login-panel h1 > span:first-child { font-size: .74em; }
+.login-panel > p { margin-bottom: 0; } .login-panel .primary { width: 100%; min-height: max(50px, calc(var(--card) * .135)); margin-top: 10px; font: 900 max(20px, calc(var(--card) * .052))/1 var(--display); } .login-panel .password-field { margin: calc(var(--card) * .035) 0 calc(var(--card) * .02); } .login-panel .password-field input { min-height: max(46px, calc(var(--card) * .11)); } .login-panel summary { padding: calc(var(--card) * .022) 0; }
+.eject-leave-active { position: absolute; inset: 0; transition: transform .42s var(--cut); } .eject-leave-to { transform: translateX(90vw) rotate(9deg); }
+.password-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin: 18px 0; } .password-field label { grid-column: 1 / -1; margin: 0 0 7px; } .password-field input { min-height: 50px; } .password-field button { display: flex; align-items: center; gap: 7px; margin-left: -2px; } .password-field button:focus-visible { z-index: 1; } .password-field small { grid-column: 1 / -1; margin-top: 7px; color: var(--accent-text); font-weight: 600; }
+.theme-label { margin-top: auto; padding-top: calc(var(--card) * .04); } .theme-label .theme-switch { width: 100%; }
+.refused-1 { animation: refuse-a .4s; } .refused-0 { animation: refuse-b .4s; }
+.login-panel > * { animation: throw-in .6s var(--ease) backwards; } .login-panel > :nth-child(2) { animation-delay: .06s; } .login-panel > :nth-child(3) { animation-delay: .1s; } .login-panel > :nth-child(4) { animation-delay: .14s; } .login-panel > :nth-child(n+5) { animation-delay: .18s; }
+@keyframes refuse-a { 20% { translate: -14px; } 45% { translate: 11px; } 70% { translate: -6px; } }
+@keyframes refuse-b { 20% { translate: -14px; } 45% { translate: 11px; } 70% { translate: -6px; } }
+@media (max-width: 899px) { .login-shell { --card: min(440px, calc(100vw - 44px)); justify-items: center; align-content: start; padding: 38dvh 22px 40px; } .login-panel { min-height: 0; padding: 24px 24px 22px; font-size: 14px; } .login-panel .brand { display: none; } .login-panel h1 { margin: -46px 0 16px -30px; font-size: 48px; } .login-panel.cut::before { inset: 14px -10px -14px 12px; } }
+
+/* Command palette */
+.palette { display: flex; flex-direction: column; align-self: start; width: min(680px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 48px)); margin-top: 12dvh; padding: 3px; color: var(--text); outline: none; animation: cut-in .46s var(--ease); }
+.palette-input { flex-direction: row; align-items: center; gap: 14px; margin: 0; padding: 0 18px; border-bottom: var(--rule) solid var(--line); }
+.palette-input input { flex: 1; min-width: 0; min-height: 68px; padding: 0; border: 0; background: transparent; font: 700 21px/1 var(--sans); } .palette-input input:focus { box-shadow: none; outline: none; }
+.palette-scroll { position: relative; min-height: 0; overflow: hidden auto; } .palette-list { position: relative; margin: 0; padding: 0; list-style: none; }
+.palette-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 7px 18px; cursor: pointer; transition: color .16s, padding .3s var(--slam); animation: throw-in .42s calc(var(--i) * 20ms) var(--ease) backwards; }
+.palette-list li[aria-selected=true] { padding-left: 28px; color: var(--background); }
+.palette-number { font: 850 17px/1 var(--display); font-stretch: 122%; } .palette-label { overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; } .palette-label small { margin-left: 10px; font-weight: 450; } .palette-action { font-size: 12px; }
+.palette-empty { padding: 24px 18px; margin: 0; } .palette-keys { margin: 0; padding: 10px 18px; border-top: 1px solid var(--border); font-size: 12px; } .palette > .error { margin: 0; }
+@media (max-width: 767px) { .palette { margin-top: 12px; } .palette-keys, .palette-input kbd { display: none; } }

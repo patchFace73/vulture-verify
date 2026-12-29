@@ -1,0 +1,28 @@
+name = "v-verify-email-bridge"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = false
+preview_urls = false
+
+# Copy to an ignored wrangler.remote.toml and fill your dedicated resources.
+# INGEST_TOKEN is a Worker secret, never a vars entry.
+[vars]
+INGEST_URL = "https://node.example.invalid/internal/ingest"
+DOMAINS = ["example.test"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "v-verify-bridge"
+database_id = "00000000-0000-0000-0000-000000000002"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "v-verify-bridge-mail"
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true

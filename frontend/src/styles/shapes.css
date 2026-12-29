@@ -1,0 +1,13 @@
+/* The two shapes everything else is made of.
+   plate: a title on a tilted, cut slab; plates: two of them, the second in red.
+   cut:   a floating panel, square itself, with a tilted red cut-out behind it. */
+.plate, .plates > span { display: block; width: max-content; max-width: 100%; background: var(--text); color: var(--background); font-family: var(--display); font-weight: 900; clip-path: var(--plate); }
+.plate { padding: .34em .85em .42em .7em; transform: rotate(var(--tilt)); transform-origin: 0 100%; }
+.plates { transform: rotate(var(--tilt)); transform-origin: 0 50%; }
+.plates > span { padding: .16em .5em .24em .42em; line-height: 1.12; white-space: nowrap; }
+.plates > span + span { margin: -.1em 0 0 .55em; background: var(--accent); color: #fff; clip-path: var(--plate-2); }
+.cut { position: relative; isolation: isolate; }
+.cut::before, .cut::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+.cut::before { inset: 14px -16px -14px 12px; background: var(--accent); transform: rotate(var(--back)); }
+.cut::after { inset: 0; background: var(--surface); border: 3px solid var(--text); box-shadow: 0 0 0 5px var(--surface); }
+@media (max-width: 767px) { .cut::before { inset: 10px -6px -10px 8px; } .cut::after { box-shadow: 0 0 0 3px var(--surface); } }

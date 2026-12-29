@@ -1,0 +1,11 @@
+name = "v-verify-rate-limit-probe"
+main = "url-egress/rate-limit-probe.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "v-verify-performance"
+database_id = "36fac765-842d-4e49-ba48-91fd5c320167"
+remote = true

@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: #fff; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.08; letter-spacing: -.01em; }
+h1 { font-size: 40px; } h2 { font-size: 24px; } h3 { font-size: 17px; }
+p { line-height: 1.65; }
+a { color: inherit; text-decoration: none; } a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+code, pre, kbd { font-family: var(--mono); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus, .mail-rows:focus { outline: none; }
+.muted, label small { color: var(--muted); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.icon, .emblem { flex-shrink: 0; display: block; } .emblem { --turn: 90deg; box-shadow: 0 0 0 1px var(--line); }
+/* A company's icon is never turned; generated emblems may be. */
+.vendor { --turn: 0deg; }
+.error, .notice-line, .info-state, .historical, .test-mail { padding: 12px 16px; background: var(--hover); border-left: 8px solid var(--line); font-size: 13px; }
+.error { border-left-color: var(--accent); color: var(--text); }
+.notice-line { border-left-color: var(--caution); }
+kbd { display: inline-block; min-width: 22px; padding: 2px 6px; margin-right: 3px; border: 1.5px solid currentColor; font-size: 11px; line-height: 1.4; text-align: center; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 3000; padding: 12px 16px; background: var(--text); color: var(--background); font-weight: 700; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }

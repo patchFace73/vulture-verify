@@ -1,0 +1,8 @@
+packages:
+  - worker
+  - frontend
+  - runtime
+  - bridge
+onlyBuiltDependencies:
+  - esbuild
+  - workerd

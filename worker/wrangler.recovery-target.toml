@@ -1,0 +1,20 @@
+name = "v-verify-recovery-target"
+main = "recovery/probe.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[vars]
+DOMAINS = ["example.test"]
+CATCH_ALL = "create"
+APP_ORIGIN = "https://v-verify-recovery-target.lmitator1024-361.workers.dev"
+PROBE_ROLE = "restore"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "v-verify-restored-check"
+database_id = "3b3ad2b2-448b-4e21-ae31-2692deacf717"
+migrations_dir = "../db/migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "v-verify-mail-restored-check"

@@ -1,0 +1,5 @@
+{
+  "name": "@v-verify/runtime", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs", "check": "tsc --noEmit", "test": "node --import tsx --test test/*.test.ts", "start": "node dist/server.mjs", "init": "node dist/cli.mjs init" },
+  "devDependencies": { "@types/node": "^24.0.0", "esbuild": "0.28.2", "tsx": "4.21.0", "typescript": "5.9.3", "@cloudflare/workers-types": "5.20261006.1" }
+}
